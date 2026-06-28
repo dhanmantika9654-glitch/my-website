@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TJ Glam Up | Luxury Bridal Makeup Artist | Tannu Jangid</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Updated to Rose Gold & Champagne Palette */
+            --rose-gold: #e5b3a0;
+            --rose-gold-dark: #b76e79;
+            --champagne: #f7e7ce;
+            --dark-bg: #0d0d0d;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.05);
+            --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background: var(--dark-bg); 
+            color: var(--white); 
+            font-family: 'Poppins', sans-serif; 
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* ================= PREMIUM LOADER ================= */
+        /* #loader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease;
+        }
+        .loader-content { text-align: center; }
+        .loader-logo { width: 100px; margin-bottom: 20px; animation: pulse 2s infinite; }
+        .loader-bar { width: 150px; height: 1px; background: rgba(229,179,160,0.2); position: relative; overflow: hidden; margin: 0 auto; }
+        .loader-bar::after { content: ''; position: absolute; left: -100%; width: 100%; height: 100%; background: var(--rose-gold); animation: loading 1.5s infinite; }
+
+        @keyframes pulse { 0%, 100% { opacity: 0.5; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1); } }
+        @keyframes loading { 100% { left: 100%; } } */
+
+        /* ================= HEADER ================= */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        header.scrolled {
+            background: rgba(13,13,13,0.9);
+            backdrop-filter: blur(15px);
+            padding: 12px 5%;
+            border-bottom: 1px solid var(--glass);
+        }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo img { width: 45px; height: 45px; border-radius: 50%; border: 1px solid var(--rose-gold); }
+        .logo h3 { font-size: 1.3rem; letter-spacing: 2px; color: var(--rose-gold); font-weight: 700; }
+
+        .nav-links { display: flex; gap: 25px; }
+        .nav-links a { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1.5px; transition: 0.3s; color: var(--champagne); }
+        .nav-links a:hover { color: var(--rose-gold); }
+
+        .btn-book-nav {
+            background: var(--rose-gold);
+            color: #000;
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            transition: var(--transition);
+        }
+        .btn-book-nav:hover { background: var(--white); transform: translateY(-2px); }
+
+        /* ================= LUXURY VIDEO HERO ================= */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            /* Darker overlay to ensure text is readable over moving video */
+            background: radial-gradient(circle, rgba(13, 13, 13, 0.4) 0%, rgba(0, 0, 0, 0.8) 100%); 
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero-content h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: var(--rose-gold);
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.2rem, 7vw, 4.5rem);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .hero-content p {
+            font-size: 1rem;
+            color: var(--champagne);
+            margin-bottom: 35px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .hero-btns { 
+            display: flex; 
+            gap: 15px; 
+            justify-content: center; 
+        }
+
+        .btn-primary {
+            background: var(--rose-gold);
+            color: #000;
+            padding: 14px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 14px 35px;
+            border: 1px solid var(--white);
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(229,179,160,0.3); }
+        .btn-secondary:hover { background: var(--white); color: #000; }
+
+        /* Elegant Scroll Indicator */
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--rose-gold), transparent);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+        }
+        @keyframes zoomBackground { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+        /* ================= ABOUT SECTION ================= */
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-text h2 { font-size: 2.5rem; color: var(--rose-gold); margin-bottom: 20px; }
+        .about-text p { color: #ccc; margin-bottom: 20px; font-size: 1.05rem; }
+        .about-img { border: 1px solid var(--rose-gold); padding: 15px; border-radius: 20px; }
+        .about-img img { width: 100%; border-radius: 10px; filter: grayscale(20%); }
+
+        /* ================= SERVICES GRID ================= */
+        .section { padding: 80px 8%; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--rose-gold); margin-bottom: 10px; text-transform: capitalize; }
+        .section-title .line { width: 60px; height: 2px; background: var(--rose-gold); margin: 0 auto; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        .service-card {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .service-card:hover { 
+            border-color: var(--rose-gold); 
+            transform: translateY(-10px); 
+            background: rgba(229,179,160,0.05); 
+        }
+        .service-card img { width: 100%; height: 180px; object-fit: cover; border-radius: 15px; margin-bottom: 20px; opacity: 0.8; }
+        .service-card h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--champagne); }
+        .price-badge { 
+            display: inline-block; 
+            background: var(--rose-gold); 
+            color: #000; 
+            padding: 5px 15px; 
+            border-radius: 50px; 
+            font-weight: 700; 
+            margin-bottom: 15px; 
+        }
+        .btn-sm { font-size: 0.8rem; color: var(--rose-gold); text-transform: uppercase; font-weight: 600; letter-spacing: 1px; }
+
+        /* ================= BRIDAL PACKAGE ================= */
+        .package-highlight {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+            padding: 50px;
+            border-radius: 30px;
+            border: 1px solid var(--rose-gold);
+            text-align: center;
+            box-shadow: 0 0 40px rgba(229,179,160,0.15);
+        }
+        .package-highlight h3 { font-size: 2rem; color: var(--rose-gold); margin-bottom: 10px; }
+        .pkg-price-big { font-size: 3rem; font-weight: 700; margin-bottom: 30px; color: var(--white); }
+        .pkg-features { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; text-align: left; margin-bottom: 35px; }
+        .pkg-features li { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; color: #ddd; }
+        .pkg-features li i { color: var(--rose-gold); font-size: 0.8rem; }
+
+        /* ================= WHY CHOOSE US ================= */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+        .feature-item i { font-size: 2rem; color: var(--rose-gold); margin-bottom: 15px; }
+        .feature-item h4 { font-size: 1rem; margin-bottom: 5px; }
+        .feature-item p { font-size: 0.85rem; color: #888; }
+
+        /* ================= BRANDS SECTION ================= */
+        .brands-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            opacity: 0.7;
+        }
+        .brand-card {
+            background: var(--glass);
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            border: 1px solid transparent;
+            transition: 0.3s;
+        }
+        .brand-card:hover { border-color: var(--rose-gold); color: var(--rose-gold); transform: scale(1.05); }
+
+        /* ================= GALLERY & VIDEOS ================= */
+        .masonry-gallery { column-count: 3; column-gap: 20px; }
+        .gallery-item { margin-bottom: 20px; break-inside: avoid; border-radius: 15px; overflow: hidden; border: 1px solid var(--glass); }
+        .gallery-item img { width: 100%; transition: 0.5s; cursor: pointer; display: block; }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .video-showcase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .video-item { border-radius: 20px; overflow: hidden; aspect-ratio: 9/16; border: 1px solid var(--glass); }
+        .video-item video { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ================= FOOTER ================= */
+        footer { border-top: 1px solid var(--glass); padding-top: 60px; margin-top: 60px; }
+        .footer-content { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-logo h2 { color: var(--rose-gold); margin-bottom: 15px; }
+        .footer-links h4 { color: var(--rose-gold); margin-bottom: 20px; }
+        .footer-links p { margin-bottom: 10px; color: #aaa; }
+        .social-icons { display: flex; gap: 15px; margin-top: 20px; }
+        .social-icons a { font-size: 1.5rem; color: var(--rose-gold); transition: 0.3s; }
+        .social-icons a:hover { color: var(--white); }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px; right: 30px;
+            background: #25d366;
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px; color: white; z-index: 1000;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 992px) {
+            .about-container, .footer-content, .video-showcase-grid { grid-template-columns: 1fr; }
+            .masonry-gallery { column-count: 2; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-btns { flex-direction: column; }
+            .section { padding: 60px 5%; }
+            .masonry-gallery { column-count: 1; }
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<!-- <div id="loader">
+    <div class="loader-content">
+        <img src="assets/logo.png" class="loader-logo" alt="TJ Glam Up Logo">
+        <div class="loader-bar"></div>
+    </div>
+</div> -->
+
+<!-- HEADER -->
+<header id="header">
+    <div class="logo">
+        <!-- <img src="assets/logo.png" alt="Logo"> -->
+        <h3>TJ GLAM UP</h3>
+    </div>
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#package">Bridal Package</a>
+        <a href="#gallery">Gallery</a>
+    </div>
+    <a class="btn-book-nav" href="https://wa.me/916378564452">BOOK NOW</a>
+</header>
+
+<!-- HERO SECTION -->
+<!-- HERO SECTION WITH VIDEO BACKGROUND -->
+<section class="hero">
+    <!-- Video element (Muted and Autoplay is required for background videos) -->
+    <video autoplay muted loop playsinline poster="assets/hero.png" class="hero-video">
+        <source src="assets/hero.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="hero-overlay"></div>
+    
+    <div class="hero-content">
+        <h4 class="reveal">Luxury Bridal Makeup Artist</h4>
+        <h1 class="reveal">Enhancing Your Beauty, <br> Creating Timeless Memories</h1>
+        <p class="reveal">Professional Bridal, HD & Party Makeup Artist delivering flawless luxury makeup for every special occasion.</p>
+        
+        <div class="hero-btns reveal">
+            <a href="https://wa.me/916378564452" class="btn-primary">BOOK APPOINTMENT</a>
+            <a href="#services" class="btn-secondary">VIEW SERVICES</a>
+        </div>
+    </div>
+    
+    <!-- Elegant Scroll Indicator -->
+    <div class="scroll-down"></div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="section" id="about">
+    <div class="about-container">
+        <div class="about-img reveal">
+            <img src="assets/about.jpg" alt="Tannu Jangid">
+        </div>
+        <div class="about-text reveal">
+            <h2>Meet Your Bridal Artist</h2>
+            <p>Hi, I'm <strong>Tannu Jangid</strong>.</p>
+            <p>I specialize in creating elegant bridal transformations that enhance your natural beauty. Every bride deserves to look timeless, confident and radiant on her special day.</p>
+            <p>My goal is to provide luxury makeup experiences using only premium international products with personalized attention to detail.</p>
+            <a href="https://wa.me/916378564452" class="btn-sm" style="border-bottom: 1px solid var(--rose-gold);">Let's Chat on WhatsApp</a>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="section" id="services">
+    <div class="section-title reveal">
+        <h2>Our Signature Services</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card reveal">
+            <img src="assets/image (5).png" alt="Party Makeup">
+            <span class="price-badge">₹2,000</span>
+            <h3>Party Makeup</h3>
+            <a href="https://wa.me/916378564452" class="btn-sm">Book Now</a>
+        </div>
+        <!-- Service 2 -->
+        <div class="service-card reveal">
+            <img src="assets/image (1).png" alt="HD Makeup">
+            <span class="price-badge">₹3,000</span>
+            <h3>HD Makeup</h3>
+            <a href="https://wa.me/916378564452" class="btn-sm">Book Now</a>
+        </div>
+        <!-- Service 3 -->
+        <div class="service-card reveal">
+            <img src="assets/image (3).png" alt="Haldi Makeup">
+            <span class="price-badge">₹4,000</span>
+            <h3>Haldi / Mehendi</h3>
+            <a href="https://wa.me/916378564452" class="btn-sm">Book Now</a>
+        </div>
+        <!-- Service 4 -->
+        <div class="service-card reveal">
+            <img src="assets/image (4).png" alt="Engagement Makeup">
+            <span class="price-badge">₹5,000</span>
+            <h3>Engagement / Reception</h3>
+            <a href="https://wa.me/916378564452" class="btn-sm">Book Now</a>
+        </div>
+        <!-- Service 5 -->
+        <div class="service-card reveal">
+            <img src="assets/image (6).png" alt="Bridal Makeup">
+            <span class="price-badge">₹15,000</span>
+            <h3>Luxury Bridal</h3>
+            <a href="https://wa.me/916378564452" class="btn-sm">Book Now</a>
+        </div>
+    </div>
+</section>
+
+<!-- PREMIUM PACKAGE -->
+<section class="section" id="package" style="background: rgba(229,179,160,0.02);">
+    <div class="section-title reveal">
+        <h2>Special Bridal Package</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="package-highlight reveal">
+        <img src="assets/image (2).png" alt="Luxury Bridal Package" style="width: 100%; border-radius: 15px; margin-bottom: 20px;">
+        <h3>Luxury Bridal Package</h3>
+        <div class="pkg-price-big">₹15,000</div>
+        <ul class="pkg-features">
+            <li><i class="fas fa-check"></i> Bridal Makeup</li>
+            <li><i class="fas fa-check"></i> Bridal Hairstyle</li>
+            <li><i class="fas fa-check"></i> Premium Eyelashes</li>
+            <li><i class="fas fa-check"></i> Contact Lenses</li>
+            <li><i class="fas fa-check"></i> Outfit Draping</li>
+            <li><i class="fas fa-check"></i> Jewellery Setting</li>
+        </ul>
+        <a href="https://wa.me/916378564452" class="btn-primary">RESERVE YOUR DATE</a>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section">
+    <div class="features-grid">
+        <div class="feature-item reveal">
+            <i class="fas fa-gem"></i>
+            <h4>Luxury Products</h4>
+            <p>Only International Brands</p>
+        </div>
+        <div class="feature-item reveal">
+            <i class="fas fa-certificate"></i>
+            <h4>Certified Artist</h4>
+            <p>Professional Excellence</p>
+        </div>
+        <div class="feature-item reveal">
+            <i class="fas fa-clock"></i>
+            <h4>Long Lasting</h4>
+            <p>12+ Hours Stay</p>
+        </div>
+        <div class="feature-item reveal">
+            <i class="fas fa-magic"></i>
+            <h4>Customized Looks</h4>
+            <p>Tailored to Your Style</p>
+        </div>
+        <div class="feature-item reveal">
+            <i class="fas fa-sparkles"></i>
+            <h4>Hygienic</h4>
+            <p>Clean Kits & Brushes</p>
+        </div>
+    </div>
+</section>
+
+<!-- BRANDS SECTION -->
+<section class="section">
+    <div class="section-title reveal">
+        <h2>Luxury Brands We Use</h2>
+        <div class="line"></div>
+    </div>
+    <div class="brands-grid reveal">
+        <div class="brand-card">NARS</div>
+        <div class="brand-card">Too Faced</div>
+        <div class="brand-card">Laura Mercier</div>
+        <div class="brand-card">Forever52</div>
+        <div class="brand-card">Dior</div>
+        <div class="brand-card">Europe Girl</div>
+        <div class="brand-card">and more...</div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+    <div class="section-title reveal">
+        <h2>Our Real Brides</h2>
+        <div class="line"></div>
+    </div>
+    <div class="masonry-gallery reveal">
+        <div class="gallery-item"><img src="assets/image (2).png"></div>
+        <div class="gallery-item"><img src="assets/image (3).png"></div>
+        <div class="gallery-item"><img src="assets/image (4).png"></div>
+        <div class="gallery-item"><img src="assets/image (5).png"></div>
+        <div class="gallery-item"><img src="assets/image (6).png"></div>
+        <div class="gallery-item"><img src="assets/image (7).png"></div>
+    </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="section">
+    <div class="video-showcase-grid">
+        <div class="video-item reveal"><video controls poster="assets/1.png"><source src="assets/video (1).mp4" type="video/mp4"></video></div>
+        <div class="video-item reveal"><video controls poster="assets/2.png"><source src="assets/video (2).mp4" type="video/mp4"></video></div>
+        <div class="video-item reveal"><video controls poster="assets/3.png"><source src="assets/video (4).mp4" type="video/mp4"></video></div>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="section" style="text-align: center;">
+    <div class="reveal">
+        <h2 style="font-size: 2.5rem; margin-bottom: 10px;">Ready To Look Your Best?</h2>
+        <p style="color: var(--champagne); margin-bottom: 30px;">Book your bridal consultation today and let's create magic.</p>
+        <a href="https://wa.me/916378564452" class="btn-primary" style="display: inline-flex; align-items: center; gap: 10px;">
+            <i class="fab fa-whatsapp"></i> WHATSAPP US NOW
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="section" id="contact">
+    <div class="footer-content reveal">
+        <div class="footer-logo">
+            <h2>TJ GLAM UP</h2>
+            <p>Luxury bridal makeup artist dedicated to creating flawless, elegant transformations using premium international brands.</p>
+            <div class="social-icons">
+                <a href="https://instagram.com/tj_glamup"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h4>Contact Info</h4>
+            <p><i class="fas fa-user" style="margin-right: 10px;"></i> Tannu Jangid</p>
+            <p><i class="fas fa-phone" style="margin-right: 10px;"></i> 6378564452</p>
+            <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> hello@tjglamup.com</p>
+        </div>
+        <div class="footer-links">
+            <h4>Studio Hours</h4>
+            <p>Mon - Sun: 09:00 AM - 08:00 PM</p>
+            <p>Available for outstation bridal bookings.</p>
+        </div>
+    </div>
+    <p style="text-align: center; color: #444; font-size: 0.8rem; margin-top: 40px;">
+        &copy; 2026 TJ GLAM UP | Luxury Studio | Designed with Elegance
+    </p>
+</footer>
+
+<a href="https://wa.me/916378564452" class="whatsapp-float" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+    window.addEventListener("load", () => {
+        const loader = document.getElementById("loader");
+        setTimeout(() => {
+            loader.style.opacity = "0";
+            setTimeout(() => loader.style.display = "none", 800);
+        }, 1500);
+    });
+
+    window.onscroll = function() {
+        const header = document.getElementById("header");
+        if (window.pageYOffset > 100) header.classList.add("scrolled");
+        else header.classList.remove("scrolled");
+        reveal();
+    };
+
+    function reveal() {
+        var reveals = document.querySelectorAll(".reveal");
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var elementTop = reveals[i].getBoundingClientRect().top;
+            if (elementTop < windowHeight - 100) reveals[i].classList.add("active");
+        }
+    }
+</script>
+</body>
+</html>
